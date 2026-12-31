@@ -11,7 +11,7 @@ if (!tms_is_logged_in() && !$isLoginPage) {
 if (tms_is_logged_in()) {
     if (!tms_is_admin()) {
         if (!$isLoginPage) {
-            redirect('./');
+            redirect('admin/login.php');
         }
     } elseif ($isLoginPage) {
         redirect('admin/index.php');

@@ -47,24 +47,32 @@ $(document).ready(function(){
 			url: _base_url_ + 'classes/Login.php?f=login',
 			method: 'POST',
 			data: $(this).serialize(),
+			dataType: 'json',
 			error: function(err){
 				console.log(err);
+				var _frm = $('#login-frm');
+				_frm.prepend("<div class='alert alert-danger text-white err_msg'><i class='fa fa-exclamation-triangle'></i> Unable to reach server. Please try again.</div>");
 				end_loader();
 			},
 			success: function(resp){
-				if (resp) {
-					var data = (typeof resp === 'object') ? resp : JSON.parse(resp);
-					if (data.status === 'success') {
-						location.replace(_base_url_ + 'admin/');
-						return;
-					} else if (data.status === 'incorrect') {
-						var _frm = $('#login-frm');
-						var _msg = "<div class='alert alert-danger text-white err_msg'><i class='fa fa-exclamation-triangle'></i> Incorrect username or password</div>";
-						_frm.prepend(_msg);
-						_frm.find('input').addClass('is-invalid');
-						$('[name="username"]').focus();
-					}
+				var data = null;
+				try {
+					data = (typeof resp === 'object' && resp !== null) ? resp : JSON.parse(resp);
+				} catch (err) {
+					console.log(err, resp);
 				}
+				if (data && data.status === 'success') {
+					location.replace(_base_url_ + 'admin/');
+					return;
+				}
+				var _frm = $('#login-frm');
+				var errText = (data && data.status === 'incorrect')
+					? 'Incorrect username or password'
+					: ((data && data.msg) ? data.msg : 'Login failed. Please try again.');
+				var _msg = $('<div class="alert alert-danger text-white err_msg"><i class="fa fa-exclamation-triangle"></i> </div>').append(document.createTextNode(errText));
+				_frm.prepend(_msg);
+				_frm.find('input').addClass('is-invalid');
+				$('[name="username"]').focus();
 				end_loader();
 			}
 		});

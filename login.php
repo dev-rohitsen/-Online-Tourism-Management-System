@@ -22,7 +22,8 @@
                     <label for="" class="control-label">Password</label>
                     <input type="password" class="form-control form" name="password" required>
                 </div>
-                <div class="form-group d-flex justify-content-end">
+                <div class="form-group d-flex justify-content-between align-items-center">
+                    <a href="<?php echo e(base_url . 'admin/login.php') ?>" class="text-sm text-muted">Admin Login</a>
                     <button class="btn btn-primary btn-flat">Login</button>
                 </div>
             </form>
@@ -110,8 +111,12 @@
                     if(typeof resp == 'object' && resp.status == 'success'){
                         alert_toast("Login Successfully",'success')
                         setTimeout(function(){
-                            location.reload()
-                        },2000)
+                            if(Number(resp.type) === 1){
+                                location.href = _base_url_ + "admin/"
+                            }else{
+                                location.reload()
+                            }
+                        },1000)
                     }else if(resp.status == 'incorrect'){
                         var _err_el = $('<div>')
                             _err_el.addClass("alert alert-danger err-msg").text("Incorrect Credentials.")
