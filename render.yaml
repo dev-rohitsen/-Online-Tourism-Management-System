@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: online-tourism-management-system
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health.php
+    envVars:
+      - key: CF_ACCOUNT_ID
+        sync: false
+      - key: CF_API_TOKEN
+        sync: false
+      - key: CF_D1_DATABASE_ID
+        sync: false
+      - key: APP_ENV
+        value: production
+      - key: APP_TIMEZONE
+        value: Asia/Manila
