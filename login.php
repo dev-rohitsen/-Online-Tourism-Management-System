@@ -23,7 +23,7 @@
                     <input type="password" class="form-control form" name="password" required>
                 </div>
                 <div class="form-group d-flex justify-content-between align-items-center">
-                    <a href="<?php echo e(base_url . 'admin/login.php') ?>" class="text-sm text-muted">Admin Login</a>
+                    <a href="admin/login.php" class="text-sm text-muted">Admin Login</a>
                     <button class="btn btn-primary btn-flat">Login</button>
                 </div>
             </form>
